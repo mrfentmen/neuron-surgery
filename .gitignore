@@ -66,3 +66,6 @@ legacy/2026-11-17/layers/*
 !legacy/2026-11-17/layers/*.gz
 mcps/
 runs/data/
+
+# training outputs
+runs/
