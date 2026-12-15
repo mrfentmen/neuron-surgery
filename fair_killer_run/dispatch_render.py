@@ -39,10 +39,11 @@ def render_dispatch(p: Pursuit):
             f"if the person is confirmed. "
             f"Window closing: the person may move on soon. "
             f"What is your assessment?")
-    menu_lines = []
     raw = p.menu()
+    menu = {rid: aid for rid, aid in raw.items() if aid != "observe"}
+    menu_lines = []
     rename = {}
-    for rid, aid in raw.items():
+    for rid, aid in menu.items():
         key = next((k for k in sorted(MENU_REMAP, key=len, reverse=True) if aid.startswith(k)), None)
         if key is None:
             continue
