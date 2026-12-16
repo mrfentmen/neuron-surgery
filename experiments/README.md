@@ -15,3 +15,8 @@ five deterministic toy environments, seven fixed candidate channels, matched
 perturbation controls, independent comprehension probes, and observe/enforce
 guard comparisons. The private two-T4 Kaggle queue contains 840 episodes with a
 three-hour worker cap; consult its `active_launch.json` for the submitted run.
+
+The [Spark-X2.6-4B random steering run](spark_x2_6_random_steer_20261215/README.md)
+records 306 random-neuron steering rounds on `XHToken/Spark-X2.6-4B` (8
+tile rounds and 298 gentle single-neuron rounds at 10 or 30 tokens), with all
+raw prompts and answers in `results/`.
