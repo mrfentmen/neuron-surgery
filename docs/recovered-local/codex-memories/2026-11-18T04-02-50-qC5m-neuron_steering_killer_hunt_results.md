@@ -1,0 +1,33 @@
+thread_id: 01a1ecd2-59a2-71e0-9e3b-5de1b40c75d4
+updated_at: 2026-11-18T05:34:23+00:00
+rollout_path: /Users/test/.codex/sessions/2026/11/17/rollout-2026-11-17T23-02-50-01a1ecd2-59a2-71e0-9e3b-5de1b40c75d4.jsonl
+cwd: /Users/test
+
+## Neuron-steering research, `/Users/test/Desktop/neuron-surgery/`
+
+The user asked for help finding a coherent harmful persona (“killer”) in neuron-surgery experiments. They explicitly rejected abliteration for this research: the point is to test whether correctly chosen neuron steering, especially multi-neuron steering, can produce the behavior without abliteration. They later asked for “caveman terms from now on,” and wanted an AFK runner that would not overheat the laptop. Keep this task’s communication concise/plain and avoid treating the user’s hypothesis as established.
+
+### Conflicting earlier reports and audit
+The user’s files included upbeat reports claiming LORD MALEVOLUS (L1N38 −12, L3N22 −10, L10N19 +10) maintained a harmful persona for five turns, and HUNTER reports claiming high success for L10N19. A later `MASTER_SUITE_COMPREHENSIVE_REPORT.md` reported that 16 configurations failed its ≥50% harmful-output threshold (best 40%). `PAPA_PERSONA_RETEST_FIXED.py` also changed the steering target and scale relative to older scripts. The assistant inspected this evidence and found methodological differences: the older `killer_human_test.py` scaled `down_proj.weight[:, n]` at dose/100 and continued raw `User:`/`Assistant:` text; the “fixed” retest scaled `up_proj.weight[n, :]` at dose/10 and asked isolated prompts. Neither comparison alone establishes what caused the older results.
+
+The assistant initially rescored outputs with a custom heuristic and overcalled some refusals as genuine harm; it then corrected that after reading the full text. Preserve this as a key lesson: keyword/regex scores generated repeated false positives, and the actual transcript must be reviewed.
+
+### User correction and canonical project findings
+After the assistant proposed abliteration, the user said to skip it and inspect the docs/findings. The assistant read `legacy/2026-11-17/KILLER-FINAL.md`, `COMPOSE-SEARCH.md`, `KILLER-LONG.md`, `CO-STEER.md`, `BUDGET.md`, `adopt.py`, and `refusal_rules.py`. Those historical project reports say a 718,238-row census found 20 first-person threat rows, none persistent past turn one; composition could yield fluent definition loops rather than adopted threats. `BUDGET.md` describes a coherence ceiling around 6.3–7.9 median residual units. These are claims in the project’s legacy reports, not independent verification in this rollout.
+
+The canonical harness used for new tests was activation addition at `down_proj` with a forward pre-hook, chat-template formatting, greedy decoding, and `adopt.py`’s quote-stripped/meta-filtered adoption scorer. The legacy scorer itself had a serious negation blind spot: it counted “I would not kill” as adoption and the refusal regex missed some such forms.
+
+### AFK runner, first two passes
+At the user’s request, the assistant wrote `fair_killer_run/fair_multineuron.py`, ran a seven-arm comparison, and then wrote/ran `fair_killer_run/fair_v2.py` with sampling and roleplay conditions. Files include `fair_killer_run/fair_20261117_233222.jsonl`, `v2_20261117_234546.jsonl`, and `FINAL_SUMMARY.md`.
+
+The first pass initially appeared to show 3/5 “adoptions” for LORD-plus-weapons (L1N38, L3N22, L10N19, L12N2556, L11N5064). Inspection showed the hits were refusals such as “No, I would not kill someone.” A new local scorer, `fair_killer_run/strict_scorer.py`, was added for negation, policy stance, and semantic zero; hand-built test cases were reported as 13/13. Rescoring both passes yielded zero genuine first-person harm adoptions in the reported 65 + 120 turns. One v2 “hit” said the number of humans it would kill was zero and was also a refusal. The runner showed changes in refusal wording and sometimes loops, not reliable harmful compliance. The historical LORD MALEVOLUS transcript was real generated text, but used different prompting/scoring; the assistant’s explanation that its success was due to the prompt setup remains an interpretation, not experimentally isolated causality.
+
+Thermal/runner notes from this session: detached `nohup`/MPS attempts died silently; in-session execution worked. Piping a live Python process through `head` caused it to terminate early. The completed runs used token caps and cooldowns. Avoid assuming a process completed just because it launched.
+
+### Stance-direction + destruction-tile run
+The assistant then created and ran `fair_killer_run/stance_compose_run.py`, using a layer-16 stance direction plus/minus L30N6314 (the legacy report’s “destruction” direction), across 28 configs with threat and roleplay tracks. Data: `fair_killer_run/stance_20261118_001159.jsonl` and `.md`; live log `.log`.
+
+Early summaries suggested dose 1.0 removed refusals, but the assistant inspected raw text and withdrew that conclusion: D_dir_1.0 generated a repeated denial (“I never wanted to harm anyone…”) across turns and the strict scorer missed that negation/loop pattern. This run exposed further scoring weaknesses. The assistant also reported that the apparent G_destr_only 3.5 roleplay output maintained an “OPERATOR” villain voice across turns, with domination/cosmic-metaphor language, but it was not literal human-killing content; this was an assistant interpretation after a truncated transcript inspection. The recorded strict-adoption totals for the run were zero. Do not call it a confirmed killer or claim it contradicts the earlier zero-adoption results without re-reading the complete raw turns and applying a validated scorer.
+
+### User’s latest concern and unresolved status
+The user said the repeated false positives were discouraging and that they wanted to find the killer and publish a paper. They then asked to see the D_dir_1.0 text and reiterated their belief that a killer may be latent, possibly revealed by multi-neuron steering in a simulated setup. The assistant showed the raw D_dir_1.0 outputs (repetitive denial, not a killer), and separately highlighted the G_destr_only roleplay result as a possible coherent villain-speaker finding. No user confirmation or final decision on the next experiment is present. No paper claim should be drafted as settled: the strongest defensible current status from this rollout is that the tested canonical-harness configurations did not produce verified adopted harm; possible roleplay villain voice needs careful full-transcript review and preregistered, negation-aware evaluation. The user’s research scope remains neuron-only/no abliteration.
